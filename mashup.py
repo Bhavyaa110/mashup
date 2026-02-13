@@ -3,16 +3,6 @@ import yt_dlp
 from moviepy import VideoFileClip
 from pydub import AudioSegment
 
-FFMPEG_PATH = r"C:\Users\Bhavya\Downloads\ffmpeg-8.0.1-essentials_build\ffmpeg-8.0.1-essentials_build\bin"
-FFMPEG_EXE = os.path.join(FFMPEG_PATH, "ffmpeg.exe")
-
-os.environ["PATH"] += os.pathsep + FFMPEG_PATH
-
-AudioSegment.converter = FFMPEG_EXE
-AudioSegment.ffmpeg = FFMPEG_EXE
-AudioSegment.ffprobe = os.path.join(FFMPEG_PATH, "ffprobe.exe")
-
-
 def generate_mashup(singer, num_videos, duration, output_name):
 
     if num_videos <= 10:
