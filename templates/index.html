@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mashup Generator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://kit.fontawesome.com/4a3b1f73a2.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Mashup Generator</h1>
+    <p>Create your custom singer mashup & enjoy</p>
+
+    <form method="POST" onsubmit="showLoader()">
+
+        <div class="input-group">
+            <i class="fa fa-microphone"></i>
+            <input type="text" name="singer" placeholder="Singer Name" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-video"></i>
+            <input type="number" name="count" placeholder="Number of videos (>10)" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-clock"></i>
+            <input type="number" name="duration" placeholder="Duration in seconds (>20)" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-envelope"></i>
+            <input type="email" name="email" placeholder="Enter your Email" required>
+        </div>
+
+        <button type="submit" id="btn">
+            <span id="btnText">Generate Mashup</span>
+            <div class="loader" id="loader"></div>
+        </button>
+
+    </form>
+</div>
+
+<script>
+function showLoader(){
+    document.getElementById("btnText").style.display="none";
+    document.getElementById("loader").style.display="inline-block";
+}
+</script>
+
+</body>
+</html>
