@@ -10,9 +10,7 @@ load_dotenv()
 
 app = Flask(__name__)
 
-OUTPUT_FOLDER = "outputs"
-os.makedirs(OUTPUT_FOLDER, exist_ok=True)
-
+OUTPUT_FOLDER = "/tmp"
 
 def is_valid_email(email):
     return re.match(r"[^@]+@[^@]+\.[^@]+", email)
